@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
+#include "Engine/StaticMesh.h"
 #include "Logging/LogMacros.h"
 #include "MyFirstPersonGameCharacter.generated.h"
 
@@ -14,6 +15,31 @@ class UInputAction;
 struct FInputActionValue;
 
 DECLARE_LOG_CATEGORY_EXTERN(LogTemplateCharacter, Log, All);
+
+/**
+ *  Holds basic configuration data for a weapon
+ */
+USTRUCT(BlueprintType)
+struct FWeaponData
+{
+	GENERATED_BODY()
+
+	/** Display name of the weapon */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Weapon")
+	FString WeaponName;
+
+	/** Fire rate of the weapon */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Weapon", meta = (ClampMin = "0.0"))
+	float FireRate = 0.0f;
+
+	/** Damage dealt per shot */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Weapon", meta = (ClampMin = "0.0"))
+	float Damage = 0.0f;
+
+	/** Optional static mesh asset for the weapon */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Weapon")
+	TSoftObjectPtr<UStaticMesh> WeaponMesh;
+};
 
 /**
  *  A basic first person character
@@ -48,6 +74,26 @@ protected:
 	/** Mouse Look Input Action */
 	UPROPERTY(EditAnywhere, Category ="Input")
 	class UInputAction* MouseLookAction;
+
+	/** Character walking movement speed */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement", meta = (ClampMin = "0.0", Units = "cm/s"))
+	float MoveSpeed = 600.0f;
+
+	/** Character vertical jump velocity */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Movement", meta = (ClampMin = "0.0", Units = "cm/s"))
+	float JumpZVelocity = 420.0f;
+
+	/** Multiplier for look input sensitivity */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Input", meta = (ClampMin = "0.0"))
+	float LookSensitivity = 1.0f;
+
+	/** List of weapons available in the character's inventory */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Weapon")
+	TArray<FWeaponData> WeaponInventory;
+
+	/** Index of the currently equipped weapon in WeaponInventory */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Weapon")
+	int32 CurrentWeaponIndex = 0;
 	
 public:
 	AMyFirstPersonGameCharacter();

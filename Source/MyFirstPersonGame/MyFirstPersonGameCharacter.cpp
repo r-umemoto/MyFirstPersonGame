@@ -40,8 +40,25 @@ AMyFirstPersonGameCharacter::AMyFirstPersonGameCharacter()
 	GetCapsuleComponent()->SetCapsuleSize(34.0f, 96.0f);
 
 	// Configure character movement
+	GetCharacterMovement()->MaxWalkSpeed = MoveSpeed;
+	GetCharacterMovement()->JumpZVelocity = JumpZVelocity;
 	GetCharacterMovement()->BrakingDecelerationFalling = 1500.0f;
 	GetCharacterMovement()->AirControl = 0.5f;
+
+	// Initialize default weapon inventory
+	FWeaponData Pistol;
+	Pistol.WeaponName = TEXT("Pistol");
+	Pistol.FireRate = 0.4f;
+	Pistol.Damage = 20.0f;
+
+	FWeaponData Rifle;
+	Rifle.WeaponName = TEXT("Rifle");
+	Rifle.FireRate = 0.12f;
+	Rifle.Damage = 30.0f;
+
+	WeaponInventory.Add(Pistol);
+	WeaponInventory.Add(Rifle);
+	CurrentWeaponIndex = 0;
 }
 
 void AMyFirstPersonGameCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -92,8 +109,8 @@ void AMyFirstPersonGameCharacter::DoAim(float Yaw, float Pitch)
 	if (GetController())
 	{
 		// pass the rotation inputs
-		AddControllerYawInput(Yaw);
-		AddControllerPitchInput(Pitch);
+		AddControllerYawInput(Yaw * LookSensitivity);
+		AddControllerPitchInput(Pitch * LookSensitivity);
 	}
 }
 
