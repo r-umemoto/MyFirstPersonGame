@@ -1,0 +1,23 @@
+# Unreal Engine temporary files
+Binaries/
+Build/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+*.sln
+*.vcxproj
+*.unityproj
+*.uproject
+*.txt
+*.tmp
+*.log
+
+# Plugins
+Plugins/Binaries/
+Plugins/Intermediate/
+
+# Git ignore for specific files
+.DS_Store
+Thumbs.db
+.vscode/
